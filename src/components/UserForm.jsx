@@ -4,6 +4,7 @@ import { Menu, Transition } from '@headlessui/react';
 import { useUser } from '../context/user';
 import { useRoot } from '../context/root';
 import { ChevronDownIcon } from '@heroicons/react/24/solid';
+import { getContrastingTextColor } from '../helpers/theme';
 
 export default function UserForm() {
     const { comments, config } = useRoot();
@@ -14,18 +15,22 @@ export default function UserForm() {
         signInRandom, signOut, passkeyAvailable,
     } = useUser();
 
+    const fallbackBg = user?.pubkey ? `#${user.pubkey.substr(0, 6)}` : null;
+
     return (
-        <div className="flex items-center justify-between">
+        <div part="header" className="flex items-center justify-between mb-2">
             <div className="whitespace-nowrap truncate">
-                <b>{comments.length} Comments</b>
+                <b>{Array.isArray(comments) ? comments.length : 0} Comments</b>
             </div>
             <Menu as="div" className="relative block text-right">
                 <div>
-                    <Menu.Button className="inline-flex align-center justify-center px-4 py-2">
+                    <Menu.Button className="disgus-menu-trigger disgus-focusable inline-flex items-center justify-center px-3 py-1.5">
                         <figure className="avatar placeholder mr-2">
                         {user && sanitizeUrl(user.picture)
-                            ? <img className="object-cover rounded-full w-6 h-6 ring ring-1 ring-black" src={sanitizeUrl(user.picture)} style={{backgroundColor: `#${user.pubkey.substr(0,6)}`, lineHeight: 0}} />
-                            : <div className="flex items-center justify-center w-6 h-6 ring ring-1 ring-black rounded-full uppercase text-black" style={{backgroundColor: `#${user.pubkey ? user.pubkey.substr(0,6) : 'ffffff'}`, lineHeight: 0, verticalAlign: 'center'}}><span className="text-md">{user.pubkey ? user.pubkey.substr(0,2) : '?'}</span></div>
+                            ? <img className="object-cover rounded-full w-6 h-6 disgus-avatar-ring" src={sanitizeUrl(user.picture)} style={{backgroundColor: fallbackBg, lineHeight: 0}} />
+                            : user?.pubkey
+                                ? <div className="flex items-center justify-center w-6 h-6 disgus-avatar-ring rounded-full uppercase" style={{backgroundColor: fallbackBg, color: getContrastingTextColor(fallbackBg), lineHeight: 0}}><span className="text-[0.875em]">{user.pubkey.substr(0,2)}</span></div>
+                                : <div className="flex items-center justify-center w-6 h-6 disgus-avatar-placeholder disgus-avatar-ring rounded-full uppercase" style={{lineHeight: 0}}><span className="text-[0.875em]">?</span></div>
                         }
                         </figure>
                         {user ? <b className="inline-block whitespace-nowrap w-auto truncate" style={{maxWidth: '250px'}}>{user.display_name || user.name || user.pubkey }</b> : <b>Login</b>}
@@ -41,35 +46,37 @@ export default function UserForm() {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                 >
-                    <Menu.Items className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <Menu.Items part="menu" className="disgus-menu absolute right-0 z-10 mt-2 w-56 origin-top-right focus:outline-none">
                     {user ? (
                     <div className="py-1">
                         {user.signer && (
                         <Menu.Item>
                             {({ active }) => (
-                            <a
-                                onClick={(e) => { e.preventDefault(); exportPasskeyNsec(); }}
+                            <button
+                                type="button"
+                                onClick={() => exportPasskeyNsec()}
                                 className={classNames(
-                                    active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                    'block px-4 py-2 text-sm'
+                                    active ? 'disgus-menu-item-active' : '',
+                                    'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                                 )}
                             >
                                 Export nsec from Passkey
-                            </a>
+                            </button>
                             )}
                         </Menu.Item>
                         )}
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => { e.preventDefault(); signOut(); }}
+                            <button
+                            type="button"
+                            onClick={() => signOut()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             Sign Out
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                     </div>
@@ -77,73 +84,78 @@ export default function UserForm() {
                     <div className="py-1">
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => { e.preventDefault(); signInPasskey(); }}
+                            <button
+                            type="button"
+                            onClick={() => signInPasskey()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             {passkeyAvailable ? 'Sign In with Passkey' : 'Register Passkey'}
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => { e.preventDefault(); importPasskeyFromNsec(); }}
+                            <button
+                            type="button"
+                            onClick={() => importPasskeyFromNsec()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             Import nsec → Passkey
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                         <Menu.Item disabled>
-                        {({ active }) => (
-                            <div className="border-t border-gray-200 my-1" />
+                        {() => (
+                            <div className="border-t disgus-divider my-1" />
                         )}
                         </Menu.Item>
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => { e.preventDefault(); signInExtension(); }}
+                            <button
+                            type="button"
+                            onClick={() => signInExtension()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             Extension (NIP-07)
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => { e.preventDefault(); signInWithKey(); }}
+                            <button
+                            type="button"
+                            onClick={() => signInWithKey()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             Private Key
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                         {!config?.disable_guest && (
                         <Menu.Item>
                         {({ active }) => (
-                            <a
-                            onClick={(e) => {e.preventDefault(); signInRandom(); }}
+                            <button
+                            type="button"
+                            onClick={() => signInRandom()}
                             className={classNames(
-                                active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                                'block px-4 py-2 text-sm'
+                                active ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
                             Random Guest
-                            </a>
+                            </button>
                         )}
                         </Menu.Item>
                         )}

@@ -7,7 +7,7 @@ A commenting system for your blog or website based on
 [Nostr](https://github.com/nostr-protocol/nostr) open protocol. It's like Disqus
 but Nostier...
 
-Demo available at https://carlitoplatanito.com/demo
+Live demos available at https://disgus.it ([Light Theme](https://disgus.it/light.html) · [Dark Theme](https://disgus.it/dark.html)).
 
 ## Requirements
 
@@ -92,6 +92,44 @@ verified temp guest account).
 | Canonical URL      | Auto (og:url / link[rel=canonical] / location) |                 | `og:url`                 |
 | Title              | Auto (og:title / document.title)               |                 | `og:title`               |
 
+## Theming & Customization
+
+Disgus encapsulates its styles inside Shadow DOM so it never leaks resets onto your page or breaks headings, lists, or site styles. By default it inherits your site's `font-family` and text `color`, and automatically detects your effective background color and light/dark mode (including runtime toggles such as `data-theme="dark"` or `prefers-color-scheme`).
+
+Preview the interactive demos at [disgus.it](https://disgus.it) (source in `docs/`):
+- [Light Theme Demo](https://disgus.it/light.html) (editorial serif layout with runtime dark-mode toggle)
+- [Dark Theme Demo](https://disgus.it/dark.html) (dark developer blog with live CSS variable overrides)
+
+### CSS Custom Properties
+
+Set any `--disgus-*` variable on `:root`, an ancestor element, or `disgus-comments` directly:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--disgus-font-family` | `inherit` | Font family inside the widget |
+| `--disgus-text` | `inherit` | Primary text color |
+| `--disgus-bg` | `transparent` | Host container background |
+| `--disgus-text-muted` | 72% `currentColor` | Secondary text, timestamps, placeholders |
+| `--disgus-link` | `inherit` | Author and event link color |
+| `--disgus-surface` | 4% `currentColor` | Comment form surface |
+| `--disgus-surface-secondary` | 8% `currentColor` | Form toolbar and avatar placeholder surface |
+| `--disgus-hover-bg` | 10% `currentColor` | Hover background for buttons and menu items |
+| `--disgus-border` | 24% `currentColor` | Borders, dividers, and avatar rings |
+| `--disgus-border-strong` | 50% `currentColor` | Focused input border |
+| `--disgus-focus-ring` | `currentColor` | Keyboard `:focus-visible` outline color |
+| `--disgus-radius` | `0.375rem` | Border radius for form, buttons, and menu |
+| `--disgus-accent` | Detected host foreground | Accent background for primary buttons |
+| `--disgus-accent-text` | Auto-contrasted | Text color over `--disgus-accent` |
+| `--disgus-button-bg` | `var(--disgus-accent)` | Primary button background override |
+| `--disgus-button-text` | `var(--disgus-accent-text)` | Primary button text override |
+| `--disgus-menu-bg` | Opaque host background | Dropdown menu background |
+| `--disgus-verified` | `#7c3aed` / `#c084fc` | NIP-05 verified badge color |
+
+### Shadow Parts (`::part()`)
+
+For element-level overrides, style exposed parts with `disgus-comments::part(<name>)`:
+`container`, `header`, `menu`, `form`, `textarea`, `toolbar`, `button`, `comments`, `empty`, and `comment`.
+
 ## Development
 
 ```sh
@@ -101,7 +139,9 @@ npm run preview   # Serve the built demo via HTTP (open http://localhost:4173)
 ```
 
 The demo page at `/dist/index.html` uses the built `<disgus-comments>` web
-component and works from `file://` or any HTTP server.
+component and works from `file://` or any HTTP server. Running `npm run build`
+also generates `docs/disgus.js` (gitignored) for locally previewing the `docs/`
+demo pages; GitHub Pages builds it automatically on deployment.
 
 ## Work In Progress
 
