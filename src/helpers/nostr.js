@@ -225,6 +225,10 @@ export const getRootEvent = (config) => new Promise((resolve) => {
         returned = true;
       },
       oneose() {
+        if (!returned) {
+          returned = true;
+          resolve(null);
+        }
         try { sub.close(); } catch (e) { /* ignore */ }
         try { pool.close(relays); } catch (e) { /* ignore */ }
       }
@@ -245,6 +249,10 @@ export const getRootEvent = (config) => new Promise((resolve) => {
       returned = true;
     },
     oneose() {
+      if (!returned) {
+        returned = true;
+        resolve(null);
+      }
       try { sub.close(); } catch (e) { /* ignore */ }
       try { pool.close(relays); } catch (e) { /* ignore */ }
     }
