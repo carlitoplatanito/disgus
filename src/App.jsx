@@ -61,9 +61,9 @@ function CommentList({ comments }) {
 
   if (processedComments.length === 0) {
     return (
-      <div className="py-8 text-center text-gray-500" role="status">
+      <div part="empty" className="py-8 text-center disgus-muted" role="status">
         <ChatBubbleLeftEllipsisIcon className="mx-auto h-8 w-8 opacity-60 mb-2" aria-hidden="true" />
-        <p className="text-sm">No comments yet. Be the first to share your thoughts!</p>
+        <p className="text-[0.875em]">No comments yet. Be the first to share your thoughts!</p>
       </div>
     );
   }
@@ -81,10 +81,10 @@ function App({ config }) {
   return (
     <RootProvider config={config}>
       <UserProvider>
-        <div className="relative text-left mx-auto px-2 sm:px-4">
+        <div part="container" className="relative text-left mx-auto px-2 sm:px-4">
             <UserForm />
             <CommentForm />
-            <section aria-label="Comments">
+            <section part="comments" aria-label="Comments">
               <RootConsumer>
                 {({ comments }) => <CommentList comments={comments} />}
               </RootConsumer>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disgus Demo — Light Theme (Editorial / Hugo)</title>
+    <link rel="canonical" href="https://carlitoplatanito.com/demo" />
+    <meta property="og:title" content="🤮 Disgus (Disqus but Nostier)" />
+    <meta property="og:url" content="https://carlitoplatanito.com/demo" />
+    <style>
+      /* Deliberately does NOT set color-scheme, mirroring BeautifulHugo's [data-theme="dark"] toggle */
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #2d3748;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        line-height: 1.7;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      html[data-theme="dark"] body {
+        background: #111318;
+        color: #e6edf3;
+      }
+
+      .site-header {
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+      }
+
+      html[data-theme="dark"] .site-header {
+        border-bottom-color: #2d333b;
+        background: #161b22;
+      }
+
+      .header-inner {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0.875rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.9375rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        color: #1d4ed8;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        text-decoration: underline;
+      }
+
+      .nav-links a[aria-current="page"] {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      html[data-theme="dark"] .nav-links a {
+        color: #66bfff;
+      }
+
+      .theme-toggle {
+        font-family: inherit;
+        font-size: 0.875rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.375rem;
+        background: #ffffff;
+        color: #1e293b;
+        cursor: pointer;
+      }
+
+      html[data-theme="dark"] .theme-toggle {
+        border-color: #444c56;
+        background: #22272e;
+        color: #e6edf3;
+      }
+
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      article a {
+        color: #1d4ed8;
+      }
+
+      html[data-theme="dark"] article a {
+        color: #66bfff;
+      }
+
+      article h1,
+      article h2,
+      article h3 {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      article h1 {
+        font-size: 2.125rem;
+        margin: 0 0 1rem;
+      }
+
+      article h2 {
+        font-size: 1.5rem;
+        margin: 2rem 0 0.75rem;
+      }
+
+      article h3 {
+        font-size: 1.2rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      article blockquote {
+        margin: 1.5rem 0;
+        padding: 0.5rem 1rem;
+        border-left: 4px solid #cbd5e1;
+        color: #4a5568;
+      }
+
+      html[data-theme="dark"] article blockquote {
+        border-left-color: #444c56;
+        color: #adbac7;
+      }
+
+      article code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875em;
+        padding: 0.15em 0.35em;
+        border-radius: 0.25rem;
+        background: #f1f5f9;
+      }
+
+      html[data-theme="dark"] article code {
+        background: #22272e;
+        color: #f8b4b4;
+      }
+
+      .comments-section {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      html[data-theme="dark"] .comments-section {
+        border-top-color: #2d333b;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <nav class="nav-links" aria-label="Demo pages">
+          <a href="./index.html">Demos</a>
+          <a href="./light.html" aria-current="page">Light Theme</a>
+          <a href="./dark.html">Dark Theme</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="toggle-dark-mode">
+          Toggle Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <h1>Light Editorial Demo (BeautifulHugo Style)</h1>
+        <p>
+          This page models an editorial Hugo blog using Georgia serif typography, generous
+          line height, and standard Markdown elements such as headings, numbered lists,
+          bulleted lists, and blockquotes.
+        </p>
+
+        <h2>Why CSS Encapsulation Matters</h2>
+        <p>
+          Previously, embedding Disgus injected Tailwind Preflight globally into
+          <code>document.head</code>, resetting host page heading sizes and stripping list
+          markers across the entire site.
+        </p>
+
+        <h3>Check These Host Elements</h3>
+        <ol>
+          <li>Numbered list items keep their decimal markers and left indentation.</li>
+          <li>Markdown headings keep their font family, scale, and bold weight.</li>
+          <li>The Disgus widget inherits <code>Georgia</code> and adapts to theme toggles.</li>
+        </ol>
+
+        <ul>
+          <li>Unordered bullets stay intact without needing custom overrides.</li>
+          <li>Blockquotes, inline <code>code</code>, and <a href="#comments">article links</a> preserve page styles.</li>
+        </ul>
+
+        <blockquote>
+          Click <strong>Toggle Dark Mode</strong> in the header above to flip
+          <code>&lt;html data-theme="dark"&gt;</code> just like BeautifulHugo — Disgus
+          detects the host background and switches automatically without setting
+          <code>color-scheme</code>.
+        </blockquote>
+      </article>
+
+      <section class="comments-section" id="comments" aria-label="Article comments">
+        <h2>Comments</h2>
+        <disgus-comments
+          pubkey="b7c1a5ef7ccf5cfd5976fba251116ed3f3ae3d3ed175a9ce5e3d33a890b4684b"
+          relays="wss://brb.io,wss://relay.damus.io,wss://relay.nostr.bg"
+        ></disgus-comments>
+      </section>
+    </main>
+
+    <script src="./disgus.js" data-disgus></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('toggle-dark-mode');
+        btn.addEventListener('click', function () {
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          if (isDark) {
+            root.removeAttribute('data-theme');
+            btn.textContent = 'Toggle Dark Mode';
+          } else {
+            root.setAttribute('data-theme', 'dark');
+            btn.textContent = 'Toggle Light Mode';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

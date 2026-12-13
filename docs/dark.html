@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Disgus Demo — Dark Theme (Developer Blog)</title>
+    <link rel="canonical" href="https://carlitoplatanito.com/demo" />
+    <meta property="og:title" content="🤮 Disgus (Disqus but Nostier)" />
+    <meta property="og:url" content="https://carlitoplatanito.com/demo" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      html[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+        background: #0f1117;
+        color: #e6edf3;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      html[data-theme="light"] body {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      html[data-custom-accent="true"] {
+        --disgus-accent: #38bdf8;
+        --disgus-radius: 0.75rem;
+        --disgus-link: #7dd3fc;
+      }
+
+      html[data-theme="light"][data-custom-accent="true"] {
+        --disgus-accent: #0284c7;
+        --disgus-link: #0369a1;
+      }
+
+      .site-header {
+        border-bottom: 1px solid #262b36;
+        background: #161922;
+      }
+
+      html[data-theme="light"] .site-header {
+        border-bottom-color: #e2e8f0;
+        background: #ffffff;
+      }
+
+      .header-inner {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0.875rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        color: #7dd3fc;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        text-decoration: underline;
+      }
+
+      .nav-links a[aria-current="page"] {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      html[data-theme="light"] .nav-links a {
+        color: #0369a1;
+      }
+
+      .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .btn-control {
+        font-family: inherit;
+        font-size: 0.875rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #30363d;
+        border-radius: 0.375rem;
+        background: #21262d;
+        color: #e6edf3;
+        cursor: pointer;
+      }
+
+      html[data-theme="light"] .btn-control {
+        border-color: #cbd5e1;
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      article a {
+        color: #7dd3fc;
+      }
+
+      html[data-theme="light"] article a {
+        color: #0369a1;
+      }
+
+      article h1,
+      article h2,
+      article h3 {
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      article h1 {
+        font-size: 2rem;
+        margin: 0 0 1rem;
+      }
+
+      article h2 {
+        font-size: 1.4rem;
+        margin: 2rem 0 0.75rem;
+      }
+
+      article h3 {
+        font-size: 1.15rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      article blockquote {
+        margin: 1.5rem 0;
+        padding: 0.5rem 1rem;
+        border-left: 4px solid #30363d;
+        color: #9ca3af;
+      }
+
+      html[data-theme="light"] article blockquote {
+        border-left-color: #cbd5e1;
+        color: #475569;
+      }
+
+      article pre {
+        overflow-x: auto;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background: #161b22;
+        border: 1px solid #30363d;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875rem;
+      }
+
+      html[data-theme="light"] article pre {
+        background: #f1f5f9;
+        border-color: #e2e8f0;
+      }
+
+      article code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875em;
+      }
+
+      article :not(pre) > code {
+        padding: 0.15em 0.35em;
+        border-radius: 0.25rem;
+        background: #21262d;
+      }
+
+      html[data-theme="light"] article :not(pre) > code {
+        background: #e2e8f0;
+      }
+
+      .comments-section {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #262b36;
+      }
+
+      html[data-theme="light"] .comments-section {
+        border-top-color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <nav class="nav-links" aria-label="Demo pages">
+          <a href="./index.html">Demos</a>
+          <a href="./light.html">Light Theme</a>
+          <a href="./dark.html" aria-current="page">Dark Theme</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="btn-control" id="toggle-light-mode">
+            Toggle Light Mode
+          </button>
+          <button type="button" class="btn-control" id="toggle-accent">
+            Toggle Custom Accent CSS Var
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <h1>Dark Developer Blog Demo</h1>
+        <p>
+          This page uses a dark canvas (<code>#0f1117</code>), light text (<code>#e6edf3</code>),
+          and system sans-serif typography. Disgus renders inside Shadow DOM, inheriting fonts
+          and colors automatically without extra configuration.
+        </p>
+
+        <h2>Customizing via CSS Custom Properties</h2>
+        <p>
+          Site authors can still override any visual token from normal page CSS because
+          custom properties inherit across the shadow boundary:
+        </p>
+
+        <pre><code>:root {
+  --disgus-accent: #38bdf8;
+  --disgus-radius: 0.75rem;
+  --disgus-link: #7dd3fc;
+}</code></pre>
+
+        <h3>Host Style Integrity Checklist</h3>
+        <ol>
+          <li>Ordered lists keep their numbers and indentation.</li>
+          <li>Button contrast automatically adapts to custom <code>--disgus-accent</code> colors.</li>
+          <li>Dropdown menus match the host dark surface with opaque layering.</li>
+        </ol>
+
+        <ul>
+          <li>Press <strong>Toggle Light Mode</strong> to preview runtime theme switching.</li>
+          <li>Press <strong>Toggle Custom Accent CSS Var</strong> to test live token overrides.</li>
+        </ul>
+
+        <blockquote>
+          Need fine-grained control over a specific internal element? Target
+          <a href="./index.html#parts"><code>disgus-comments::part(...)</code></a> directly.
+        </blockquote>
+      </article>
+
+      <section class="comments-section" id="comments" aria-label="Article comments">
+        <h2>Comments</h2>
+        <disgus-comments
+          pubkey="b7c1a5ef7ccf5cfd5976fba251116ed3f3ae3d3ed175a9ce5e3d33a890b4684b"
+          relays="wss://brb.io,wss://relay.damus.io,wss://relay.nostr.bg"
+        ></disgus-comments>
+      </section>
+    </main>
+
+    <script src="./disgus.js" data-disgus></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var modeBtn = document.getElementById('toggle-light-mode');
+        var accentBtn = document.getElementById('toggle-accent');
+
+        modeBtn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.setAttribute('data-theme', 'dark');
+            modeBtn.textContent = 'Toggle Light Mode';
+          } else {
+            root.setAttribute('data-theme', 'light');
+            modeBtn.textContent = 'Toggle Dark Mode';
+          }
+        });
+
+        accentBtn.addEventListener('click', function () {
+          var enabled = root.getAttribute('data-custom-accent') === 'true';
+          if (enabled) {
+            root.removeAttribute('data-custom-accent');
+            accentBtn.textContent = 'Toggle Custom Accent CSS Var';
+          } else {
+            root.setAttribute('data-custom-accent', 'true');
+            accentBtn.textContent = 'Reset Default Accent';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,3 +1,242 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:host {
+  display: block;
+  font-family: var(--disgus-font-family, inherit);
+  color: var(--disgus-text, inherit);
+  background-color: var(--disgus-bg, transparent);
+}
+
+.disgus-root {
+  font-family: inherit;
+  color: inherit;
+  color-scheme: light;
+
+  --_disgus-text-muted: var(--disgus-text-muted, color-mix(in oklab, currentColor 72%, transparent));
+  --_disgus-link: var(--disgus-link, inherit);
+  --_disgus-surface: var(--disgus-surface, color-mix(in oklab, currentColor 4%, transparent));
+  --_disgus-surface-secondary: var(--disgus-surface-secondary, color-mix(in oklab, currentColor 8%, transparent));
+  --_disgus-hover-bg: var(--disgus-hover-bg, color-mix(in oklab, currentColor 10%, transparent));
+  --_disgus-border: var(--disgus-border, color-mix(in oklab, currentColor 24%, transparent));
+  --_disgus-border-strong: var(--disgus-border-strong, color-mix(in oklab, currentColor 50%, transparent));
+  --_disgus-focus-ring: var(--disgus-focus-ring, currentColor);
+  --_disgus-radius: var(--disgus-radius, 0.375rem);
+  --_disgus-button-bg: var(--disgus-button-bg, var(--disgus-accent, var(--_disgus-detected-fg, #111827)));
+  --_disgus-menu-bg: var(--disgus-menu-bg, var(--_disgus-detected-bg, #ffffff));
+  --_disgus-verified: var(--disgus-verified, #7c3aed);
+  --_disgus-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+.disgus-root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --_disgus-menu-bg: var(--disgus-menu-bg, color-mix(in oklab, var(--_disgus-detected-bg, #18181b) 92%, currentColor 8%));
+  --_disgus-verified: var(--disgus-verified, #c084fc);
+  --_disgus-shadow: 0 4px 16px rgb(0 0 0 / 0.45);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--_disgus-border);
+  }
+
+  hr {
+    border-color: var(--_disgus-border);
+  }
+
+  a {
+    color: var(--_disgus-link);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--_disgus-text-muted);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .disgus-form {
+    background-color: var(--_disgus-surface);
+    border: 1px solid var(--_disgus-border);
+    border-radius: var(--_disgus-radius);
+    overflow: hidden;
+    transition: border-color 150ms ease;
+  }
+
+  .disgus-form:focus-within {
+    border-color: var(--_disgus-border-strong);
+  }
+
+  .disgus-textarea {
+    display: block;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .disgus-textarea:focus {
+    outline: none;
+  }
+
+  .disgus-toolbar {
+    background-color: var(--_disgus-surface-secondary);
+    border-top: 1px solid var(--_disgus-border);
+    color: inherit;
+  }
+
+  .disgus-menu {
+    background-color: var(--_disgus-menu-bg);
+    color: inherit;
+    border: 1px solid var(--_disgus-border);
+    border-radius: var(--_disgus-radius);
+    box-shadow: var(--_disgus-shadow);
+  }
+
+  .disgus-menu-item {
+    color: inherit;
+    cursor: pointer;
+    background-color: transparent;
+  }
+
+  .disgus-menu-item-active {
+    background-color: var(--_disgus-hover-bg);
+  }
+
+  .disgus-menu-trigger {
+    border-radius: var(--_disgus-radius);
+    color: inherit;
+  }
+
+  .disgus-menu-trigger:hover {
+    background-color: var(--_disgus-hover-bg);
+  }
+
+  .disgus-btn {
+    border-radius: var(--_disgus-radius);
+  }
+
+  .disgus-btn-primary {
+    background-color: var(--_disgus-button-bg);
+    color: var(--disgus-button-text, var(--disgus-accent-text, var(--_disgus-detected-bg, #ffffff)));
+  }
+
+  .disgus-btn-primary:hover:not(:disabled) {
+    opacity: 0.88;
+  }
+
+  @supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+    .disgus-btn-primary {
+      color: var(
+        --disgus-button-text,
+        var(
+          --disgus-accent-text,
+          color(
+            from var(--_disgus-button-bg) xyz
+            calc(max(0, sign(0.17913 - y)) * 0.9505)
+            max(0, sign(0.17913 - y))
+            calc(max(0, sign(0.17913 - y)) * 1.089)
+          )
+        )
+      );
+    }
+  }
+
+  @supports (color: contrast-color(red)) {
+    .disgus-btn-primary {
+      color: var(--disgus-button-text, var(--disgus-accent-text, contrast-color(var(--_disgus-button-bg))));
+    }
+  }
+
+  .disgus-btn-secondary {
+    background-color: transparent;
+    color: inherit;
+    border: 1px solid var(--_disgus-border);
+  }
+
+  .disgus-btn-secondary:hover:not(:disabled) {
+    background-color: var(--_disgus-hover-bg);
+  }
+
+  .disgus-focusable:focus-visible {
+    outline: 2px solid var(--_disgus-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .disgus-muted {
+    color: var(--_disgus-text-muted);
+  }
+
+  .disgus-divider {
+    border-color: var(--_disgus-border);
+  }
+
+  .disgus-avatar-ring {
+    box-shadow: 0 0 0 1px var(--_disgus-border);
+  }
+
+  .disgus-avatar-ring-lg {
+    box-shadow: 0 0 0 2px var(--_disgus-border);
+  }
+
+  .disgus-avatar-placeholder {
+    background-color: var(--_disgus-surface-secondary);
+    color: inherit;
+  }
+
+  .disgus-verified {
+    color: var(--_disgus-verified);
+  }
+}
+
+@media (forced-colors: active) {
+  .disgus-form {
+    background-color: Field;
+    color: CanvasText;
+    border-color: ButtonBorder;
+  }
+
+  .disgus-toolbar {
+    background-color: Canvas;
+    border-top-color: ButtonBorder;
+  }
+
+  .disgus-menu {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: ButtonBorder;
+  }
+
+  .disgus-menu-item-active {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .disgus-btn-primary,
+  .disgus-btn-secondary {
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonBorder;
+  }
+
+  .disgus-focusable:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .disgus-divider {
+    border-color: ButtonBorder;
+  }
+
+  .disgus-avatar-ring,
+  .disgus-avatar-ring-lg {
+    box-shadow: none;
+    outline: 1px solid ButtonBorder;
+  }
+
+  .disgus-verified {
+    color: LinkText;
+  }
+}
