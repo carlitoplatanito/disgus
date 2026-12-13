@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.1...disgus-v0.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* encapsulate styles in Shadow DOM, inherit host theme, and add docs demos ([#139](https://github.com/carlitoplatanito/disgus/issues/139)) ([bef66df](https://github.com/carlitoplatanito/disgus/commit/bef66df2372db1d05f5bd77036bf1c7db8def2ff))
+* encapsulate styles in Shadow DOM, inherit host theme, and add docs demos ([#139](https://github.com/carlitoplatanito/disgus/issues/139)) ([16251c4](https://github.com/carlitoplatanito/disgus/commit/16251c443ae5ac220e6850487fd70fbf139a87f8))
+
 ## [0.2.1](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.0...disgus-v0.2.1) (2026-12-13)
 
 
