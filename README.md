@@ -92,6 +92,8 @@ verified temp guest account).
 | Canonical URL      | Auto (og:url / link[rel=canonical] / location) |                 | `og:url`                 |
 | Title              | Auto (og:title / document.title)               |                 | `og:title`               |
 
+> If no relays are configured, Disgus falls back to the built-in defaults in `src/helpers/default-relays.json`. You can verify and refresh those defaults against the NIP-66 relay directory with `npm run test:relays`.
+
 ## Theming & Customization
 
 Disgus encapsulates its styles inside Shadow DOM so it never leaks resets onto your page or breaks headings, lists, or site styles. By default it inherits your site's `font-family` and text `color`, and automatically detects your effective background color and light/dark mode (including runtime toggles such as `data-theme="dark"` or `prefers-color-scheme`).

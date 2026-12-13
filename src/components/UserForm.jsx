@@ -115,17 +115,20 @@ export default function UserForm() {
                             <div className="border-t disgus-divider my-1" />
                         )}
                         </Menu.Item>
-                        <Menu.Item>
-                        {({ active }) => (
+                        <Menu.Item disabled={!extensionAvailable}>
+                        {({ active, disabled }) => (
                             <button
                             type="button"
+                            disabled={disabled}
+                            aria-disabled={disabled}
+                            title={extensionAvailable ? undefined : 'No NIP-07 browser extension detected'}
                             onClick={() => signInExtension()}
                             className={classNames(
-                                active ? 'disgus-menu-item-active' : '',
-                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
+                                active && !disabled ? 'disgus-menu-item-active' : '',
+                                'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em] disabled:opacity-50 disabled:cursor-not-allowed'
                             )}
                             >
-                            Extension (NIP-07)
+                            {extensionAvailable ? 'Extension (NIP-07)' : 'Extension (NIP-07) – not detected'}
                             </button>
                         )}
                         </Menu.Item>

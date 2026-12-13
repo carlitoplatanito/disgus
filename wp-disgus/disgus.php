@@ -56,7 +56,7 @@ function disgus_get_settings() {
 		get_option( 'disgus_settings', array() ),
 		array(
 			'pubkey'           => '',
-			'relays'           => "wss://brb.io\nwss://relay.damus.io",
+			'relays'           => "wss://relay.damus.io\nwss://nos.lol\nwss://relay.primal.net\nwss://nostr.mom",
 			'event_id'         => '',
 			'disable_guest'    => 0,
 			'replace_comments' => 1,

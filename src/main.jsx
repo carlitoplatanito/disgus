@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import injectStyles from './index.css?inline'
 import { resolveHostTheme, observeHostTheme } from './helpers/theme'
+import { resolveRelays } from './helpers/relays'
 
 function getHostWindow() {
   try {
@@ -113,9 +114,10 @@ function readConfig() {
     || getMetaContent('disgus:disable_guest') === 'true';
 
   return {
-    relays: script?.getAttribute('data-relays')?.split(',').map(r => r.trim())
-      || getMetaContents('nostr:relay')
-      || ['wss://brb.io', 'wss://relay.nosphr.com'],
+    relays: resolveRelays(
+      script?.getAttribute('data-relays'),
+      getMetaContents('nostr:relay')
+    ),
     pubkey: script?.getAttribute('data-pubkey')
       || getMetaContent('nostr:pubkey')
       || false,
@@ -149,6 +151,7 @@ function mountApp(domRoot, overrides = {}) {
     ...win.disgusConfig,
   };
   config.domRoot = container;
+  config.relays = resolveRelays(config.relays);
 
   const root = ReactDOM.createRoot(container);
   root.render(

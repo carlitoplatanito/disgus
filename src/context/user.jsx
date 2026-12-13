@@ -13,6 +13,7 @@ import {
 } from 'nostr-passkey';
 import { hexToBytes } from 'nostr-passkey';
 import { getPubkey } from '../helpers/nostr';
+import { hasNip07 } from '../helpers/nip07';
 import { safeStorageGet, safeStorageSet, safeStorageRemove } from '../helpers/storage';
 import { RootContext } from './root';
 
@@ -24,6 +25,37 @@ export const UserProvider = ({ children }) => {
     const { config } = useContext(RootContext);
     const [user, setUser] = useState(false);
     const [passkeyAvailable, setPasskeyAvailable] = useState(false);
+    const [extensionAvailable, setExtensionAvailable] = useState(() => hasNip07());
+
+    useEffect(() => {
+        if (hasNip07()) {
+            setExtensionAvailable(true);
+            return;
+        }
+
+        const check = () => {
+            if (hasNip07()) {
+                setExtensionAvailable(true);
+                return true;
+            }
+            return false;
+        };
+
+        const interval = setInterval(() => {
+            if (check()) clearInterval(interval);
+        }, 250);
+        const timeout = setTimeout(() => clearInterval(interval), 3000);
+        const onFocus = () => {
+            if (check()) clearInterval(interval);
+        };
+
+        window.addEventListener('focus', onFocus);
+        return () => {
+            clearInterval(interval);
+            clearTimeout(timeout);
+            window.removeEventListener('focus', onFocus);
+        };
+    }, []);
 
     useEffect(() => {
         try {
@@ -46,7 +78,7 @@ export const UserProvider = ({ children }) => {
         }
     }, [!user]);
 
-    return <UserContext.Provider value={{ user, setUser, passkeyAvailable, setPasskeyAvailable }}>{children}</UserContext.Provider>;
+    return <UserContext.Provider value={{ user, setUser, passkeyAvailable, setPasskeyAvailable, extensionAvailable }}>{children}</UserContext.Provider>;
 }
 
 export const UserConsumer = UserContext.Consumer;
@@ -54,7 +86,7 @@ export const UserConsumer = UserContext.Consumer;
 export function useUser() {
     const { config } = useContext(RootContext);
     const { relays } = config;
-    const { user, setUser, passkeyAvailable, setPasskeyAvailable } = useContext(UserContext);
+    const { user, setUser, passkeyAvailable, setPasskeyAvailable, extensionAvailable } = useContext(UserContext);
 
     const finishSignIn = (_user) => {
         safeStorageSet(cacheKey, JSON.stringify({ pubkey: _user.pubkey }));
@@ -66,7 +98,7 @@ export function useUser() {
     };
 
     const signInExtension = () => {
-        if (user || !window.nostr) return;
+        if (user || !hasNip07()) return;
         window.nostr.getPublicKey().then((pubkey) => finishSignIn({ pubkey }));
     };
 
@@ -140,6 +172,11 @@ export function useUser() {
     const signInRandom = (_name) => {
         if (user || config?.disable_guest) return;
 
+        if (!relays || relays.length === 0) {
+            alert('Could not reach any Nostr relay to create a guest profile. Please try again later.');
+            return;
+        }
+
         const name = _name || prompt('What\'s your name?', 'Randy Rando');
         if (!name || name.length <= 0) return;
 
@@ -157,9 +194,11 @@ export function useUser() {
 
         const pool = new SimplePool();
         let okCount = 0;
+        let succeeded = false;
         const pubs = pool.publish(relays, signedEvent);
         pubs.forEach((p) => {
             p.then(() => {
+                succeeded = true;
                 if (!user) {
                     const userData = {
                         pubkey,
@@ -179,6 +218,9 @@ export function useUser() {
                 okCount++;
                 if (okCount === relays.length) {
                     pool.close(relays);
+                    if (!succeeded) {
+                        alert('Could not reach any Nostr relay to create a guest profile. Please try again later.');
+                    }
                 }
             });
         });
@@ -194,7 +236,7 @@ export function useUser() {
 
     return {
         user,
-        extensionAvailable: !!window.nostr,
+        extensionAvailable,
         signInExtension,
         signInWithKey,
         signInPasskey,
