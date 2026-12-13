@@ -13,5 +13,7 @@ jobs:
           node-version: 24.14.0
       - name: Install Deps
         run: npm ci
+      - name: Test
+        run: npm test
       - name: Build
         run: npm run build

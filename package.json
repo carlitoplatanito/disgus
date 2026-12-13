@@ -24,6 +24,9 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test",
+    "test:relays": "NOSTR_LIVE=1 UPDATE_RELAYS=1 node --test tests/relays.live.test.js",
+    "check:relays": "node scripts/relay-health.mjs",
     "prepare": "npm run build"
   },
   "files": [
