@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.3...disgus-v0.2.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* replace dead default relays, disable NIP-07 when unavailable, and add relay health tests ([63bbd62](https://github.com/carlitoplatanito/disgus/commit/63bbd62bfbcac09e80c53a08c6853e789c195a05))
+
 ## [0.2.3](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.2...disgus-v0.2.3) (2026-12-13)
 
 
