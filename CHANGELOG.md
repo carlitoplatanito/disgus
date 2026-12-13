@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.2...disgus-v0.2.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* preserve .well-known on Pages deploy and harden iOS/mobile support ([#142](https://github.com/carlitoplatanito/disgus/issues/142)) ([5bed151](https://github.com/carlitoplatanito/disgus/commit/5bed151127ece0ab1f0a2f80fe5b5a49871b201d))
+* preserve .well-known on Pages deploy and harden iOS/mobile support ([#142](https://github.com/carlitoplatanito/disgus/issues/142)) ([428ad50](https://github.com/carlitoplatanito/disgus/commit/428ad50ecd8dea2d2b8d77ea45fde3ac5d67bd74))
+
 ## [0.2.2](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.1...disgus-v0.2.2) (2026-12-13)
 
 
