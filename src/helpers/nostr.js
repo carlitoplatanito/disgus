@@ -1,5 +1,6 @@
 import { SimplePool, finalizeEvent, getEventHash, generateSecretKey, getPublicKey } from 'nostr-tools';
 import { hexToBytes, bytesToHex } from 'nostr-passkey';
+import { safeStorageGet, safeStorageSet, safeStorageRemove } from './storage';
 
 export const getComments = (config, rootEvent, force) => new Promise((resolve) => {
   const { relays } = config;
@@ -9,10 +10,11 @@ export const getComments = (config, rootEvent, force) => new Promise((resolve) =
   let cached = {};
   let returned = false;
   const commentsCacheKey = `c:${rootEvent.id}`;
+  const cachedCommentsJson = safeStorageGet(commentsCacheKey);
 
-  if (localStorage.getItem(commentsCacheKey)) {
+  if (cachedCommentsJson) {
     try {
-      cached = JSON.parse(localStorage.getItem(commentsCacheKey));
+      cached = JSON.parse(cachedCommentsJson);
       if (cached?.comments) {
         comments = cached.comments;
         if (comments && !force) {
@@ -52,8 +54,8 @@ export const getComments = (config, rootEvent, force) => new Promise((resolve) =
           comments.push(event);
           newEventsFound++;
         }
-        if (!localStorage.getItem(`e:${event.id}`)) {
-          localStorage.setItem(`e:${event.id}`, JSON.stringify(event));
+        if (!safeStorageGet(`e:${event.id}`)) {
+          safeStorageSet(`e:${event.id}`, JSON.stringify(event));
         }
       },
       oneose() {
@@ -85,7 +87,7 @@ export const getComments = (config, rootEvent, force) => new Promise((resolve) =
           }
           const now = Math.floor(Date.now() / 1000);
 
-          localStorage.setItem(commentsCacheKey, JSON.stringify({
+          safeStorageSet(commentsCacheKey, JSON.stringify({
             ...cached,
             updated_at: now,
             comments: _comments
@@ -106,12 +108,20 @@ export const getComments = (config, rootEvent, force) => new Promise((resolve) =
 export const getPubkey = (pubkey, relays) => new Promise((resolve) => {
   let user = { pubkey, created_at: 0 };
   let returned = false;
+  const cachedProfile = safeStorageGet(`p:${pubkey}`);
 
-  if (localStorage.getItem(`p:${pubkey}`)) {
-    user = JSON.parse(localStorage.getItem(`p:${pubkey}`));
-    if (user.created_at > 0) {
-      resolve(user);
-      return;
+  if (cachedProfile) {
+    try {
+      const parsed = JSON.parse(cachedProfile);
+      if (parsed && typeof parsed === 'object') {
+        user = parsed;
+        if (user.created_at > 0) {
+          resolve(user);
+          return;
+        }
+      }
+    } catch (e) {
+      safeStorageRemove(`p:${pubkey}`);
     }
   }
 
@@ -129,7 +139,7 @@ export const getPubkey = (pubkey, relays) => new Promise((resolve) => {
             ...JSON.parse(_event.content),
             created_at: _event.created_at
           };
-          localStorage.setItem(`p:${pubkey}`, JSON.stringify(user));
+          safeStorageSet(`p:${pubkey}`, JSON.stringify(user));
           resolve(user);
           returned = true;
         } catch (e) {
@@ -174,7 +184,7 @@ export const createRootEvent = (config) => new Promise((resolve) => {
   const user = { pubkey: getPublicKey(secretKey), privateKey: bytesToHex(secretKey) };
 
   postComment(signedEvent, user, relays).then((_event) => {
-    localStorage.setItem(`r:${canonical}`, JSON.stringify(_event));
+    safeStorageSet(`r:${canonical}`, JSON.stringify(_event));
     resolve(_event);
   });
 });
@@ -182,33 +192,35 @@ export const createRootEvent = (config) => new Promise((resolve) => {
 export const getRootEvent = (config) => new Promise((resolve) => {
   const { pubkey, canonical, relays, event_id } = config;
   let returned = false;
+  const cachedEventJson = event_id ? safeStorageGet(`e:${event_id}`) : null;
 
-  if (event_id && localStorage.getItem(`e:${event_id}`)) {
+  if (event_id && cachedEventJson) {
     try {
-      const cached = JSON.parse(localStorage.getItem(`e:${event_id}`));
+      const cached = JSON.parse(cachedEventJson);
       if (cached && cached.id && Array.isArray(cached.tags)) {
-        localStorage.setItem(`r:${canonical}`, JSON.stringify(cached));
+        safeStorageSet(`r:${canonical}`, JSON.stringify(cached));
         resolve(cached);
         return;
       } else {
-        localStorage.removeItem(`e:${event_id}`);
+        safeStorageRemove(`e:${event_id}`);
       }
     } catch (e) {
-      localStorage.removeItem(`e:${event_id}`);
+      safeStorageRemove(`e:${event_id}`);
     }
   }
 
-  if (localStorage.getItem(`r:${canonical}`)) {
+  const cachedRootJson = safeStorageGet(`r:${canonical}`);
+  if (cachedRootJson) {
     try {
-      const cached = JSON.parse(localStorage.getItem(`r:${canonical}`));
+      const cached = JSON.parse(cachedRootJson);
       if (cached && cached.id && Array.isArray(cached.tags)) {
         resolve(cached);
         return;
       } else {
-        localStorage.removeItem(`r:${canonical}`);
+        safeStorageRemove(`r:${canonical}`);
       }
     } catch (e) {
-      localStorage.removeItem(`r:${canonical}`);
+      safeStorageRemove(`r:${canonical}`);
     }
   }
 
@@ -219,8 +231,8 @@ export const getRootEvent = (config) => new Promise((resolve) => {
     sub = pool.subscribe(relays, { ids: [event_id], kinds: [1], limit: 1 }, {
       onevent(event) {
         if (returned) return;
-        localStorage.setItem(`e:${event_id}`, JSON.stringify(event));
-        localStorage.setItem(`r:${canonical}`, JSON.stringify(event));
+        safeStorageSet(`e:${event_id}`, JSON.stringify(event));
+        safeStorageSet(`r:${canonical}`, JSON.stringify(event));
         resolve(event);
         returned = true;
       },
@@ -244,7 +256,7 @@ export const getRootEvent = (config) => new Promise((resolve) => {
   sub = pool.subscribe(relays, { limit: 1, kinds: [1], ...filter }, {
     onevent(event) {
       if (returned) return;
-      localStorage.setItem(`r:${canonical}`, JSON.stringify(event));
+      safeStorageSet(`r:${canonical}`, JSON.stringify(event));
       resolve(event);
       returned = true;
     },

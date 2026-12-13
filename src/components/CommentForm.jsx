@@ -77,15 +77,16 @@ export default function CommentForm() {
                 }}
             />
             {(focused || comment.length > 0) && 
-            <div part="toolbar" className="disgus-toolbar m-0 px-2 py-1.5 flex items-center justify-between gap-2">
+            <div part="toolbar" className="disgus-toolbar m-0 px-2 py-1.5 flex flex-wrap items-center justify-between gap-2">
                 {rootEvent
-                    ? <a className="block whitespace-nowrap truncate rounded disgus-focusable text-[0.875em] disgus-muted" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={`nostr:e:${rootEvent.id}`} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
+                    ? <a className="block min-w-0 flex-1 whitespace-nowrap truncate rounded disgus-focusable text-[0.875em] disgus-muted" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={`nostr:e:${rootEvent.id}`} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
                     : <EllipsisHorizontalCircleIcon width={18} />
                 }
                 {user ? (
                 <Button
                     type="submit"
                     variant="primary"
+                    className="ml-auto shrink-0"
                     disabled={submitting || comment.trim().length === 0}
                     aria-busy={submitting}
                 >
@@ -99,7 +100,7 @@ export default function CommentForm() {
                     )}
                 </Button>
                 ) : (
-                <div className="whitespace-nowrap">
+                <div className="whitespace-nowrap shrink-0 ml-auto">
                     <Button type="button" variant="primary" className={config?.disable_guest ? "" : "mr-2"} key="plugin" onClick={(e) => { e.preventDefault(); signInExtension(); }}>
                         Sign In
                     </Button>

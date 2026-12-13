@@ -4,7 +4,18 @@ import App from './App'
 import injectStyles from './index.css?inline'
 import { resolveHostTheme, observeHostTheme } from './helpers/theme'
 
-const win = window.top || window;
+function getHostWindow() {
+  try {
+    if (window.top && window.top.document) {
+      return window.top;
+    }
+  } catch {
+    // Cross-origin iframe / restricted WebView: fall back to current window
+  }
+  return window;
+}
+
+const win = getHostWindow();
 const doc = win.document;
 
 let sharedStyleSheet = null;
@@ -26,10 +37,14 @@ function getSharedStyleSheet() {
 function attachStylesToShadow(shadowRoot) {
   const sheet = getSharedStyleSheet();
   if (sheet && 'adoptedStyleSheets' in shadowRoot) {
-    if (!shadowRoot.adoptedStyleSheets.includes(sheet)) {
-      shadowRoot.adoptedStyleSheets = [...shadowRoot.adoptedStyleSheets, sheet];
+    try {
+      if (!shadowRoot.adoptedStyleSheets.includes(sheet)) {
+        shadowRoot.adoptedStyleSheets = [...shadowRoot.adoptedStyleSheets, sheet];
+      }
+      return;
+    } catch {
+      // Fall back to <style> injection inside the shadow root
     }
-    return;
   }
 
   if (!shadowRoot.querySelector('style[data-disgus-styles]')) {
@@ -179,7 +194,16 @@ if (!customElements.get('disgus-comments')) {
 }
 
 // ---- Legacy auto-init ----
-const legacyRoot = doc.getElementById('disgus');
-if (legacyRoot) {
-  mountApp(legacyRoot);
+function initLegacy() {
+  const legacyRoot = doc.getElementById('disgus');
+  if (legacyRoot && !legacyRoot.dataset.disgusMounted) {
+    legacyRoot.dataset.disgusMounted = 'true';
+    mountApp(legacyRoot);
+  }
+}
+
+if (doc.readyState === 'loading') {
+  doc.addEventListener('DOMContentLoaded', initLegacy, { once: true });
+} else {
+  initLegacy();
 }

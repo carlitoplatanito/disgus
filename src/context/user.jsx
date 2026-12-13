@@ -13,6 +13,7 @@ import {
 } from 'nostr-passkey';
 import { hexToBytes } from 'nostr-passkey';
 import { getPubkey } from '../helpers/nostr';
+import { safeStorageGet, safeStorageSet, safeStorageRemove } from '../helpers/storage';
 import { RootContext } from './root';
 
 const cacheKey = 'disgusUser';
@@ -25,14 +26,22 @@ export const UserProvider = ({ children }) => {
     const [passkeyAvailable, setPasskeyAvailable] = useState(false);
 
     useEffect(() => {
-        setPasskeyAvailable(hasStoredPasskeyIdentity());
+        try {
+            setPasskeyAvailable(hasStoredPasskeyIdentity());
+        } catch {
+            setPasskeyAvailable(false);
+        }
 
-        if (!user && localStorage.getItem(cacheKey)) {
-            const localUser = JSON.parse(localStorage.getItem(cacheKey));
-
-            setUser(localUser);
-            if (localUser.pubkey) {
-                getPubkey(localUser.pubkey, config.relays).then((_user) => setUser({ ...localUser, ..._user }));
+        const cachedUser = safeStorageGet(cacheKey);
+        if (!user && cachedUser) {
+            try {
+                const localUser = JSON.parse(cachedUser);
+                setUser(localUser);
+                if (localUser?.pubkey) {
+                    getPubkey(localUser.pubkey, config.relays).then((_user) => setUser({ ...localUser, ..._user }));
+                }
+            } catch {
+                safeStorageRemove(cacheKey);
             }
         }
     }, [!user]);
@@ -48,10 +57,10 @@ export function useUser() {
     const { user, setUser, passkeyAvailable, setPasskeyAvailable } = useContext(UserContext);
 
     const finishSignIn = (_user) => {
-        localStorage.setItem(cacheKey, JSON.stringify({ pubkey: _user.pubkey }));
+        safeStorageSet(cacheKey, JSON.stringify({ pubkey: _user.pubkey }));
         getPubkey(_user.pubkey, relays).then((profile) => {
             const merged = { ..._user, ...profile, pubkey: _user.pubkey };
-            localStorage.setItem(cacheKey, JSON.stringify(merged));
+            safeStorageSet(cacheKey, JSON.stringify(merged));
             setUser(merged);
         });
     };
@@ -86,7 +95,7 @@ export function useUser() {
 
             const signer = buildPasskeySignerShim(result.secretKey);
             const _user = { pubkey: result.pubkey, signer };
-            localStorage.setItem(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
+            safeStorageSet(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
 
             getPubkey(result.pubkey, relays).then((profile) => {
                 setUser({ ..._user, ...profile });
@@ -106,7 +115,7 @@ export function useUser() {
             const result = await importPasskeyIdentityFromNsec(nsec);
             const signer = buildPasskeySignerShim(result.secretKey);
             const _user = { pubkey: result.pubkey, signer };
-            localStorage.setItem(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
+            safeStorageSet(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
 
             getPubkey(result.pubkey, relays).then((profile) => {
                 setPasskeyAvailable(true);
@@ -158,7 +167,7 @@ export function useUser() {
                         created_at: signedEvent.created_at,
                         ...randomProfile,
                     };
-                    localStorage.setItem(cacheKey, JSON.stringify(userData));
+                    safeStorageSet(cacheKey, JSON.stringify(userData));
                     setUser(userData);
                 }
                 okCount++;
@@ -179,7 +188,7 @@ export function useUser() {
         if (user?.signer) {
             user.signer.destroy();
         }
-        localStorage.removeItem(cacheKey);
+        safeStorageRemove(cacheKey);
         setUser(false);
     };
 

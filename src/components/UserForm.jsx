@@ -18,8 +18,8 @@ export default function UserForm() {
     const fallbackBg = user?.pubkey ? `#${user.pubkey.substr(0, 6)}` : null;
 
     return (
-        <div part="header" className="flex items-center justify-between mb-2">
-            <div className="whitespace-nowrap truncate">
+        <div part="header" className="flex items-center justify-between gap-2 mb-2">
+            <div className="min-w-0 whitespace-nowrap truncate">
                 <b>{Array.isArray(comments) ? comments.length : 0} Comments</b>
             </div>
             <Menu as="div" className="relative block text-right">
@@ -33,7 +33,7 @@ export default function UserForm() {
                                 : <div className="flex items-center justify-center w-6 h-6 disgus-avatar-placeholder disgus-avatar-ring rounded-full uppercase" style={{lineHeight: 0}}><span className="text-[0.875em]">?</span></div>
                         }
                         </figure>
-                        {user ? <b className="inline-block whitespace-nowrap w-auto truncate" style={{maxWidth: '250px'}}>{user.display_name || user.name || user.pubkey }</b> : <b>Login</b>}
+                        {user ? <b className="inline-block whitespace-nowrap w-auto max-w-[140px] sm:max-w-[250px] truncate">{user.display_name || user.name || user.pubkey }</b> : <b>Login</b>}
                         <ChevronDownIcon className="-mr-1 ml-1 w-4" aria-hidden="true" />
                     </Menu.Button>
                 </div>

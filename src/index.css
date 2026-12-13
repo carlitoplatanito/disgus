@@ -14,13 +14,13 @@
   color: inherit;
   color-scheme: light;
 
-  --_disgus-text-muted: var(--disgus-text-muted, color-mix(in oklab, currentColor 72%, transparent));
+  --_disgus-text-muted: var(--disgus-text-muted, rgb(0 0 0 / 0.65));
   --_disgus-link: var(--disgus-link, inherit);
-  --_disgus-surface: var(--disgus-surface, color-mix(in oklab, currentColor 4%, transparent));
-  --_disgus-surface-secondary: var(--disgus-surface-secondary, color-mix(in oklab, currentColor 8%, transparent));
-  --_disgus-hover-bg: var(--disgus-hover-bg, color-mix(in oklab, currentColor 10%, transparent));
-  --_disgus-border: var(--disgus-border, color-mix(in oklab, currentColor 24%, transparent));
-  --_disgus-border-strong: var(--disgus-border-strong, color-mix(in oklab, currentColor 50%, transparent));
+  --_disgus-surface: var(--disgus-surface, rgb(0 0 0 / 0.03));
+  --_disgus-surface-secondary: var(--disgus-surface-secondary, rgb(0 0 0 / 0.06));
+  --_disgus-hover-bg: var(--disgus-hover-bg, rgb(0 0 0 / 0.08));
+  --_disgus-border: var(--disgus-border, rgb(0 0 0 / 0.22));
+  --_disgus-border-strong: var(--disgus-border-strong, rgb(0 0 0 / 0.45));
   --_disgus-focus-ring: var(--disgus-focus-ring, currentColor);
   --_disgus-radius: var(--disgus-radius, 0.375rem);
   --_disgus-button-bg: var(--disgus-button-bg, var(--disgus-accent, var(--_disgus-detected-fg, #111827)));
@@ -32,9 +32,31 @@
 .disgus-root[data-theme="dark"] {
   color-scheme: dark;
 
-  --_disgus-menu-bg: var(--disgus-menu-bg, color-mix(in oklab, var(--_disgus-detected-bg, #18181b) 92%, currentColor 8%));
+  --_disgus-text-muted: var(--disgus-text-muted, rgb(255 255 255 / 0.72));
+  --_disgus-surface: var(--disgus-surface, rgb(255 255 255 / 0.05));
+  --_disgus-surface-secondary: var(--disgus-surface-secondary, rgb(255 255 255 / 0.09));
+  --_disgus-hover-bg: var(--disgus-hover-bg, rgb(255 255 255 / 0.12));
+  --_disgus-border: var(--disgus-border, rgb(255 255 255 / 0.24));
+  --_disgus-border-strong: var(--disgus-border-strong, rgb(255 255 255 / 0.50));
+  --_disgus-menu-bg: var(--disgus-menu-bg, var(--_disgus-detected-bg, #18181b));
   --_disgus-verified: var(--disgus-verified, #c084fc);
   --_disgus-shadow: 0 4px 16px rgb(0 0 0 / 0.45);
+}
+
+@supports (color: color-mix(in oklab, red, blue)) {
+  .disgus-root,
+  .disgus-root[data-theme="dark"] {
+    --_disgus-text-muted: var(--disgus-text-muted, color-mix(in oklab, currentColor 72%, transparent));
+    --_disgus-surface: var(--disgus-surface, color-mix(in oklab, currentColor 4%, transparent));
+    --_disgus-surface-secondary: var(--disgus-surface-secondary, color-mix(in oklab, currentColor 8%, transparent));
+    --_disgus-hover-bg: var(--disgus-hover-bg, color-mix(in oklab, currentColor 10%, transparent));
+    --_disgus-border: var(--disgus-border, color-mix(in oklab, currentColor 24%, transparent));
+    --_disgus-border-strong: var(--disgus-border-strong, color-mix(in oklab, currentColor 50%, transparent));
+  }
+
+  .disgus-root[data-theme="dark"] {
+    --_disgus-menu-bg: var(--disgus-menu-bg, color-mix(in oklab, var(--_disgus-detected-bg, #18181b) 92%, currentColor 8%));
+  }
 }
 
 @layer base {
@@ -76,6 +98,9 @@
     display: block;
     background-color: transparent;
     color: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
   }
 
   .disgus-textarea:focus {
