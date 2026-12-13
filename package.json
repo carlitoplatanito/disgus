@@ -1,6 +1,6 @@
 {
   "name": "disgus",
-  "version": "0.1.6",
+  "version": "0.2.1",
   "license": "GPL-2.0-or-later",
   "author": "Carlito Platanito <carlito@cloutops.com>",
   "contributors": [
@@ -16,7 +16,10 @@
     "url": "git+https://github.com/carlitoplatanito/disgus.git"
   },
   "homepage": "https://github.com/carlitoplatanito/disgus",
-  "main": "dist/index.js",
+  "main": "dist/disgus.js",
+  "module": "dist/cdn/disgus.esm.js",
+  "unpkg": "dist/disgus.js",
+  "jsdelivr": "dist/disgus.js",
   "scripts": {
     "start": "vite",
     "build": "vite build",
