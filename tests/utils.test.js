@@ -76,5 +76,9 @@ test('nostrUri builds NIP-21 links that decode to the original values', () => {
 
 test('nostrUri drops the link for malformed values instead of throwing', () => {
   assert.equal(nostrUri(npubEncode, 'user1'), undefined);
+  assert.equal(nostrUri(npubEncode, 'abcd'), undefined);
+  assert.equal(nostrUri(npubEncode, undefined), undefined);
   assert.equal(nostrUri(neventEncode, { id: 'abc' }), undefined);
+  assert.equal(nostrUri(neventEncode, { id: 'abcd' }), undefined);
+  assert.equal(nostrUri(neventEncode, { id: undefined }), undefined);
 });

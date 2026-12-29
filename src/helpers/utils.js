@@ -63,13 +63,10 @@ export function sanitizeUrl(url) {
     return null;
 }
 
-// Encoders throw on malformed cached data; drop the link instead of crashing the widget.
+// Cached ids can be malformed: encoders throw on non-hex and accept wrong lengths, so drop the link instead.
 export function nostrUri(encode, value) {
-    try {
-        return `nostr:${encode(value)}`;
-    } catch {
-        return undefined;
-    }
+    if (!/^[0-9a-f]{64}$/.test(value?.id ?? value)) return undefined;
+    return `nostr:${encode(value)}`;
 }
 
 export function getParentEventId(tags) {
