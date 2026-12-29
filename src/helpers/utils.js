@@ -29,6 +29,9 @@ function getDateTimeFormatter(locales, options) {
 }
 
 export function formatDate(date, locales = browserLocales) {
+    // Anyone can publish an event with a created_at beyond the range Date supports.
+    if (isNaN(date)) return 'Unknown date';
+
     // Compare numeric local date components to avoid expensive toLocaleDateString() allocations
     const now = new Date();
     const today = now.getFullYear() === date.getFullYear() &&

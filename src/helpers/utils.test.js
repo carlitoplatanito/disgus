@@ -19,3 +19,8 @@ test('formatDate formats past date correctly', () => {
 test('classNames filters falsy values and joins strings', () => {
     assert.strictEqual(classNames('foo', false, 'bar', null, undefined, 'baz'), 'foo bar baz');
 });
+
+test('formatDate returns a fallback for out-of-range event timestamps', () => {
+    assert.equal(formatDate(new Date(9e15 * 1000), ['en-US']), 'Unknown date');
+    assert.notEqual(formatDate(new Date(8.64e15), ['en-US']), 'Unknown date');
+});

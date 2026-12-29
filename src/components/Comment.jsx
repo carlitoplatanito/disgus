@@ -56,7 +56,7 @@ function Comment({ comment }) {
                                 }
                             </a>
                             <a href={nostrUri(neventEncode, { id })} title={id} className="text-[0.75em] block whitespace-nowrap truncate disgus-muted">
-                                <time dateTime={createdDate.toISOString()}><ClockIcon className="w-3 h-3 inline" /> {formatDate(createdDate)}</time>
+                                <time dateTime={isNaN(createdDate) ? undefined : createdDate.toISOString()}><ClockIcon className="w-3 h-3 inline" /> {formatDate(createdDate)}</time>
                             </a>
                         </div>
                         <div className="flex-basis ml-2 text-right">
