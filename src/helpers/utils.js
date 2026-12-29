@@ -29,6 +29,9 @@ function getDateTimeFormatter(locales, options) {
 }
 
 export function formatDate(date, locales = browserLocales) {
+    // Anyone can publish an event with a created_at beyond the range Date supports.
+    if (isNaN(date)) return 'Unknown date';
+
     // Compare numeric local date components to avoid expensive toLocaleDateString() allocations
     const now = new Date();
     const today = now.getFullYear() === date.getFullYear() &&
@@ -61,6 +64,17 @@ export function sanitizeUrl(url) {
         return null;
     }
     return null;
+}
+
+// Profiles are arbitrary JSON from relays; React crashes when asked to render an object as a name.
+export function getDisplayName(profile, pubkey) {
+    return [profile?.display_name, profile?.name].find((name) => name && typeof name === 'string') || pubkey;
+}
+
+// Cached ids can be malformed: encoders throw on non-hex and accept wrong lengths, so drop the link instead.
+export function nostrUri(encode, value) {
+    if (!/^[0-9a-f]{64}$/.test(value?.id ?? value)) return undefined;
+    return `nostr:${encode(value)}`;
 }
 
 export function getParentEventId(tags) {
