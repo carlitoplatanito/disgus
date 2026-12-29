@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.4...disgus-v0.2.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* patch build tools and repair broken links ([#151](https://github.com/carlitoplatanito/disgus/issues/151)) ([b90a9e0](https://github.com/carlitoplatanito/disgus/commit/b90a9e011d5ac19306749fb23727a4ec1ed185d8))
+
 ## [0.2.4](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.3...disgus-v0.2.4) (2026-12-13)
 
 
