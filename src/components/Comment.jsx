@@ -1,4 +1,5 @@
 import { useEffect, useState, memo, useMemo } from 'react';
+import { neventEncode, npubEncode } from 'nostr-tools/nip19';
 import { formatDate, getParentEventId, sanitizeUrl } from "../helpers/utils";
 import { getPubkey } from '../helpers/nostr';
 import { CheckBadgeIcon, ShieldExclamationIcon, ArrowUturnDownIcon, MinusIcon, EllipsisHorizontalIcon } from '@heroicons/react/24/solid';
@@ -46,7 +47,7 @@ function Comment({ comment }) {
                 <div className="flex-grow flex-shrink overflow-hidden">
                     <div className="flex items-start justify-between">
                         <div className="flex-shrink flex-grow overflow-hidden">
-                            <a href={`nostr:p:${pubkey}`} title={pubkey} className="text-[1.125em] block truncate">
+                            <a href={`nostr:${npubEncode(pubkey)}`} title={pubkey} className="text-[1.125em] block truncate">
                                 {parentEvent !== rootEvent?.id ? <ArrowUturnDownIcon className="inline w-4 h-4 -mt-1 mr-1 rotate-180" /> : ''}
                                 <b>{ author.display_name || author.name || pubkey }</b>
                                 { author.nip05 
@@ -54,7 +55,7 @@ function Comment({ comment }) {
                                     : <abbr className="opacity-70" title={`Rando ${pubkey}`}><ShieldExclamationIcon className="-mt-1 mx-1 w-4 h-4 inline-block" /></abbr>
                                 }
                             </a>
-                            <a href={`nostr:e:${id}`} title={id} className="text-[0.75em] block whitespace-nowrap truncate disgus-muted">
+                            <a href={`nostr:${neventEncode({ id })}`} title={id} className="text-[0.75em] block whitespace-nowrap truncate disgus-muted">
                                 <time dateTime={createdDate.toISOString()}><ClockIcon className="w-3 h-3 inline" /> {formatDate(createdDate)}</time>
                             </a>
                         </div>
