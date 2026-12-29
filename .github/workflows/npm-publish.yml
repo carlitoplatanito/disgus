@@ -1,5 +1,5 @@
 # This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# For more information see: https://docs.github.com/en/actions/tutorials/publish-packages/publish-nodejs-packages
 
 name: Node.js Package
 
@@ -42,7 +42,7 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.14.0
+          node-version: 24.24.0
           cache: 'npm'
       - run: npm ci
       - run: npm run build
@@ -66,7 +66,7 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.14.0
+          node-version: 24.24.0
           registry-url: 'https://registry.npmjs.org'
           cache: 'npm'
       - run: npm ci
