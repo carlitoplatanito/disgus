@@ -24,8 +24,8 @@ export function restoreSession(json, passkeyPubkey) {
   if (typeof saved?.pubkey !== 'string') return null;
 
   if (saved.privateKey) {
-    return /^Random (Guest|User)/.test(saved.about) ? saved : null;
+    return /^Random (Guest|User|User from Disgus)$/.test(saved.about) ? saved : null;
   }
   // A passkey session has no signer until it is unlocked again
-  return saved.pubkey === passkeyPubkey ? null : { pubkey: saved.pubkey };
+  return saved.pubkey === passkeyPubkey && !saved.extension ? null : { pubkey: saved.pubkey };
 }

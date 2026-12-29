@@ -35,7 +35,7 @@ test('verifyNip05 rejects when the domain cannot be read', async () => {
 
 test('verifyNip05 never requests invalid names or IP addresses', async () => {
   stubFetch(names({ _: pubkey, bob: pubkey }));
-  for (const value of [undefined, null, 1, {}, ['bob@match.example'], '', 'bob', 'bob@localhost', '192.168.1.1', 'bob@10.0.0.1']) {
+  for (const value of [undefined, null, 1, {}, ['bob@match.example'], '', 'bob', 'bob@localhost', '192.168.1.1', 'bob@10.0.0.1', 'bob@0x7f.0.0.0x1', 'bob@127.0.0.0X1']) {
     assert.equal(await verifyNip05(pubkey, value), false);
   }
   assert.deepEqual(requests, []);

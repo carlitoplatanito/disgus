@@ -108,7 +108,7 @@ export function useUser() {
     const signInExtension = () => {
         if (user || !hasNip07()) return;
         window.nostr.getPublicKey().then((pubkey) => {
-            safeStorageSet(cacheKey, JSON.stringify({ pubkey }));
+            safeStorageSet(cacheKey, JSON.stringify({ pubkey, extension: true }));
             finishSignIn({ pubkey });
         });
     };

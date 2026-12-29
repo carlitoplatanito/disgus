@@ -24,6 +24,7 @@ test('parsePrivateKey rejects anything else', () => {
 test('restoreSession rejects a pasted key saved by an older version', () => {
   assert.equal(restore({ pubkey, privateKey }), null);
   assert.equal(restore({ pubkey, privateKey, name: 'Alice', about: 'Hello' }), null);
+  assert.equal(restore({ pubkey, privateKey, about: 'Random Username, bitcoiner' }), null);
 });
 
 test('restoreSession keeps guests from every version', () => {
@@ -38,6 +39,7 @@ test('restoreSession keeps extension users but not locked passkeys', () => {
   assert.deepEqual(restore({ pubkey, name: 'Stale name' }), { pubkey });
   assert.deepEqual(restore({ pubkey }, 'c'.repeat(64)), { pubkey });
   assert.equal(restore({ pubkey }, pubkey), null);
+  assert.deepEqual(restore({ pubkey, extension: true }, pubkey), { pubkey });
 });
 
 test('restoreSession rejects invalid entries', () => {
