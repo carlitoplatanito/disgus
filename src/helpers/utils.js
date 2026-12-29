@@ -63,6 +63,15 @@ export function sanitizeUrl(url) {
     return null;
 }
 
+// Encoders throw on malformed cached data; drop the link instead of crashing the widget.
+export function nostrUri(encode, value) {
+    try {
+        return `nostr:${encode(value)}`;
+    } catch {
+        return undefined;
+    }
+}
+
 export function getParentEventId(tags) {
     if (!Array.isArray(tags)) return null;
 

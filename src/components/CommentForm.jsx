@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { neventEncode } from 'nostr-tools/nip19';
 import { postComment } from '../helpers/nostr';
+import { nostrUri } from '../helpers/utils';
 import { EllipsisHorizontalCircleIcon, PencilSquareIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import { useUser } from '../context/user';
 import { useRoot } from '../context/root';
@@ -80,7 +81,7 @@ export default function CommentForm() {
             {(focused || comment.length > 0) && 
             <div part="toolbar" className="disgus-toolbar m-0 px-2 py-1.5 flex flex-wrap items-center justify-between gap-2">
                 {rootEvent
-                    ? <a className="block min-w-0 flex-1 whitespace-nowrap truncate rounded disgus-focusable text-[0.875em] disgus-muted" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={`nostr:${neventEncode({ id: rootEvent.id })}`} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
+                    ? <a className="block min-w-0 flex-1 whitespace-nowrap truncate rounded disgus-focusable text-[0.875em] disgus-muted" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={nostrUri(neventEncode, { id: rootEvent.id })} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
                     : <EllipsisHorizontalCircleIcon width={18} />
                 }
                 {user ? (
