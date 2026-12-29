@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { decode, neventEncode, npubEncode } from 'nostr-tools/nip19';
-import { getParentEventId, nostrUri, sanitizeUrl } from '../src/helpers/utils.js';
+import { getDisplayName, getParentEventId, nostrUri, sanitizeUrl } from '../src/helpers/utils.js';
 
 test('getParentEventId returns null for empty or non-array tags', () => {
   assert.equal(getParentEventId(null), null);
@@ -81,4 +81,15 @@ test('nostrUri drops the link for malformed values instead of throwing', () => {
   assert.equal(nostrUri(neventEncode, { id: 'abc' }), undefined);
   assert.equal(nostrUri(neventEncode, { id: 'abcd' }), undefined);
   assert.equal(nostrUri(neventEncode, { id: undefined }), undefined);
+});
+
+test('getDisplayName prefers display_name, then name, then pubkey', () => {
+  assert.equal(getDisplayName({ display_name: 'Ann', name: 'ann' }, 'pk'), 'Ann');
+  assert.equal(getDisplayName({ display_name: '', name: 'ann' }, 'pk'), 'ann');
+  assert.equal(getDisplayName(false, 'pk'), 'pk');
+});
+
+test('getDisplayName skips profile names that are not text', () => {
+  assert.equal(getDisplayName({ display_name: { a: 1 }, name: 'ann' }, 'pk'), 'ann');
+  assert.equal(getDisplayName({ display_name: ['x'], name: 1 }, 'pk'), 'pk');
 });

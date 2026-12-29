@@ -66,6 +66,11 @@ export function sanitizeUrl(url) {
     return null;
 }
 
+// Profiles are arbitrary JSON from relays; React crashes when asked to render an object as a name.
+export function getDisplayName(profile, pubkey) {
+    return [profile?.display_name, profile?.name].find((name) => name && typeof name === 'string') || pubkey;
+}
+
 // Cached ids can be malformed: encoders throw on non-hex and accept wrong lengths, so drop the link instead.
 export function nostrUri(encode, value) {
     if (!/^[0-9a-f]{64}$/.test(value?.id ?? value)) return undefined;

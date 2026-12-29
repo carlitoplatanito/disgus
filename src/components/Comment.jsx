@@ -1,6 +1,6 @@
 import { useEffect, useState, memo, useMemo } from 'react';
 import { neventEncode, npubEncode } from 'nostr-tools/nip19';
-import { formatDate, getParentEventId, nostrUri, sanitizeUrl } from "../helpers/utils";
+import { formatDate, getDisplayName, getParentEventId, nostrUri, sanitizeUrl } from "../helpers/utils";
 import { getPubkey } from '../helpers/nostr';
 import { CheckBadgeIcon, ShieldExclamationIcon, ArrowUturnDownIcon, MinusIcon, EllipsisHorizontalIcon } from '@heroicons/react/24/solid';
 import { ClockIcon, HandThumbUpIcon, HandThumbDownIcon } from '@heroicons/react/24/outline';
@@ -49,8 +49,8 @@ function Comment({ comment }) {
                         <div className="flex-shrink flex-grow overflow-hidden">
                             <a href={nostrUri(npubEncode, pubkey)} title={pubkey} className="text-[1.125em] block truncate">
                                 {parentEvent !== rootEvent?.id ? <ArrowUturnDownIcon className="inline w-4 h-4 -mt-1 mr-1 rotate-180" /> : ''}
-                                <b>{ author.display_name || author.name || pubkey }</b>
-                                { author.nip05 
+                                <b>{getDisplayName(author, pubkey)}</b>
+                                { author.nip05 && typeof author.nip05 === 'string'
                                     ? <abbr title={author.nip05.replace('_@', '@')}><CheckBadgeIcon className="disgus-verified -mt-1 mx-1 w-4 h-4 inline-block" /></abbr>
                                     : <abbr className="opacity-70" title={`Rando ${pubkey}`}><ShieldExclamationIcon className="-mt-1 mx-1 w-4 h-4 inline-block" /></abbr>
                                 }
