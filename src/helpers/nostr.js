@@ -1,6 +1,6 @@
 import { SimplePool, finalizeEvent, getEventHash, generateSecretKey, getPublicKey } from 'nostr-tools';
 import { hexToBytes, bytesToHex } from 'nostr-passkey';
-import { safeStorageGet, safeStorageSet, safeStorageRemove } from './storage';
+import { safeStorageGet, safeStorageSet, safeStorageRemove } from './storage.js';
 
 export const getComments = (config, rootEvent, force) => new Promise((resolve) => {
   const { relays } = config;
@@ -114,7 +114,7 @@ export const getPubkey = (pubkey, relays) => new Promise((resolve) => {
     try {
       const parsed = JSON.parse(cachedProfile);
       if (parsed && typeof parsed === 'object') {
-        user = parsed;
+        user = { ...parsed, pubkey };
         if (user.created_at > 0) {
           resolve(user);
           return;
@@ -137,6 +137,7 @@ export const getPubkey = (pubkey, relays) => new Promise((resolve) => {
           user = {
             ...user,
             ...JSON.parse(_event.content),
+            pubkey,
             created_at: _event.created_at
           };
           safeStorageSet(`p:${pubkey}`, JSON.stringify(user));
