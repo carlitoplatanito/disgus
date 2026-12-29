@@ -11,6 +11,14 @@ export function parsePrivateKey(input) {
 }
 
 /**
+ * Add profile details to a session. Session fields win, and a profile can never
+ * supply a way to sign, because anyone can publish any field in a profile.
+ */
+export function addProfileToSession(session, { signer, privateKey, passkey, ...profile }) {
+  return { ...profile, ...session };
+}
+
+/**
  * Return the user a saved session may restore, or null if it must be deleted.
  * Guests are the only users whose private key may be kept in storage.
  */

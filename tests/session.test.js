@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { generateSecretKey } from 'nostr-tools/pure';
 import { npubEncode, nsecEncode } from 'nostr-tools/nip19';
 import { bytesToHex } from 'nostr-tools/utils';
-import { parsePrivateKey, restoreSession } from '../src/helpers/session.js';
+import { addProfileToSession, parsePrivateKey, restoreSession } from '../src/helpers/session.js';
 
 const pubkey = 'a'.repeat(64);
 const privateKey = 'b'.repeat(64);
@@ -19,6 +19,16 @@ test('parsePrivateKey rejects anything else', () => {
   for (const input of ['', 'nope', 'ab', npubEncode(pubkey), 'z'.repeat(64)]) {
     assert.throws(() => parsePrivateKey(input), undefined, input);
   }
+});
+
+test('addProfileToSession never takes signing fields from a profile', () => {
+  const profile = { pubkey: 'c'.repeat(64), name: 'Alice', privateKey, signer: {}, passkey: true };
+  assert.deepEqual(addProfileToSession({ pubkey }, profile), { pubkey, name: 'Alice' });
+});
+
+test('addProfileToSession keeps signing fields already in the session', () => {
+  const session = { pubkey, privateKey, signer: {}, passkey: true };
+  assert.deepEqual(addProfileToSession(session, { name: 'Alice', privateKey: 'd'.repeat(64) }), { ...session, name: 'Alice' });
 });
 
 test('restoreSession rejects a pasted key saved by an older version', () => {

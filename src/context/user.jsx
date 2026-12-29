@@ -13,16 +13,15 @@ import {
 } from 'nostr-passkey';
 import { getPubkey } from '../helpers/nostr';
 import { hasNip07 } from '../helpers/nip07';
-import { parsePrivateKey, restoreSession } from '../helpers/session';
+import { addProfileToSession, parsePrivateKey, restoreSession } from '../helpers/session';
 import { safeStorageGet, safeStorageSet, safeStorageRemove } from '../helpers/storage';
 import { RootContext } from './root';
 
 const cacheKey = 'disgusUser';
 
-// Session fields win, so a profile can never replace the pubkey or signer
 const addProfile = (pubkey, relays, setUser) => {
     getPubkey(pubkey, relays).then((profile) => {
-        setUser((current) => current?.pubkey === pubkey ? { ...profile, ...current } : current);
+        setUser((current) => current?.pubkey === pubkey ? addProfileToSession(current, profile) : current);
     });
 };
 

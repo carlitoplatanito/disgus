@@ -33,9 +33,23 @@ test('verifyNip05 rejects when the domain cannot be read', async () => {
   assert.equal(await verifyNip05(pubkey, 'bob@down.example'), false);
 });
 
-test('verifyNip05 never requests invalid names or IP addresses', async () => {
+test('verifyNip05 ignores case and surrounding spaces', async () => {
+  stubFetch(names({ alice: pubkey }));
+  assert.equal(await verifyNip05(pubkey, ' Alice@Case.Example '), true);
+  assert.equal(await verifyNip05(pubkey, 'alice@case.example'), true);
+  assert.deepEqual(requests, ['https://case.example/.well-known/nostr.json?name=alice']);
+});
+
+test('verifyNip05 blocks only whole local-only domain suffixes', async () => {
+  stubFetch(names({ bob: pubkey }));
+  assert.equal(await verifyNip05(pubkey, 'bob@notlocal.example'), true);
+  assert.equal(await verifyNip05(pubkey, 'bob@my.thelocal'), true);
+});
+
+test('verifyNip05 never requests invalid names, IP addresses or local-only domains', async () => {
   stubFetch(names({ _: pubkey, bob: pubkey }));
-  for (const value of [undefined, null, 1, {}, ['bob@match.example'], '', 'bob', 'bob@localhost', '192.168.1.1', 'bob@10.0.0.1', 'bob@0x7f.0.0.0x1', 'bob@127.0.0.0X1']) {
+  for (const value of [undefined, null, 1, {}, ['bob@match.example'], '', 'bob', 'bob@localhost', '192.168.1.1', 'bob@10.0.0.1', 'bob@0x7f.0.0.0x1', 'bob@127.0.0.0X1',
+    'bob@app.localhost', 'app.localhost', 'bob@App.LOCALHOST', 'bob@printer.local', 'bob@api.internal', 'bob@nas.home.arpa', 'bob@home.arpa', 'home.arpa']) {
     assert.equal(await verifyNip05(pubkey, value), false);
   }
   assert.deepEqual(requests, []);
