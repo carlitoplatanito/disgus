@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { classNames, sanitizeUrl } from "../helpers/utils";
+import { classNames, getDisplayName, sanitizeUrl } from "../helpers/utils";
 import { Menu, Transition } from '@headlessui/react';
 import { useUser } from '../context/user';
 import { useRoot } from '../context/root';
@@ -33,7 +33,7 @@ export default function UserForm() {
                                 : <div className="flex items-center justify-center w-6 h-6 disgus-avatar-placeholder disgus-avatar-ring rounded-full uppercase" style={{lineHeight: 0}}><span className="text-[0.875em]">?</span></div>
                         }
                         </figure>
-                        {user ? <b className="inline-block whitespace-nowrap w-auto max-w-[140px] sm:max-w-[250px] truncate">{user.display_name || user.name || user.pubkey }</b> : <b>Login</b>}
+                        {user ? <b className="inline-block whitespace-nowrap w-auto max-w-[140px] sm:max-w-[250px] truncate">{getDisplayName(user, user.pubkey)}</b> : <b>Login</b>}
                         <ChevronDownIcon className="-mr-1 ml-1 w-4" aria-hidden="true" />
                     </Menu.Button>
                 </div>
