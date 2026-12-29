@@ -49,7 +49,7 @@ export default function UserForm() {
                     <Menu.Items part="menu" className="disgus-menu absolute right-0 z-10 mt-2 w-56 origin-top-right focus:outline-none">
                     {user ? (
                     <div className="py-1">
-                        {user.signer && (
+                        {user.passkey && (
                         <Menu.Item>
                             {({ active }) => (
                             <button
@@ -142,7 +142,7 @@ export default function UserForm() {
                                 'disgus-menu-item block w-full text-left px-4 py-2 text-[0.875em]'
                             )}
                             >
-                            Private Key
+                            Private Key (this page only)
                             </button>
                         )}
                         </Menu.Item>

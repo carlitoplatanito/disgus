@@ -1,0 +1,31 @@
+import { decode } from 'nostr-tools/nip19';
+import { hexToBytes } from 'nostr-tools/utils';
+
+export function parsePrivateKey(input) {
+  const key = input.trim();
+  if (/^[0-9a-f]{64}$/i.test(key)) return hexToBytes(key);
+
+  const decoded = decode(key);
+  if (decoded.type !== 'nsec') throw new Error('Not a private key');
+  return decoded.data;
+}
+
+/**
+ * Return the user a saved session may restore, or null if it must be deleted.
+ * Guests are the only users whose private key may be kept in storage.
+ */
+export function restoreSession(json, passkeyPubkey) {
+  let saved;
+  try {
+    saved = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  if (typeof saved?.pubkey !== 'string') return null;
+
+  if (saved.privateKey) {
+    return /^Random (Guest|User)/.test(saved.about) ? saved : null;
+  }
+  // A passkey session has no signer until it is unlocked again
+  return saved.pubkey === passkeyPubkey ? null : { pubkey: saved.pubkey };
+}

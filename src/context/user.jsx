@@ -11,13 +11,20 @@ import {
   exportPasskeyIdentityAsNsec,
   bytesToHex,
 } from 'nostr-passkey';
-import { hexToBytes } from 'nostr-passkey';
 import { getPubkey } from '../helpers/nostr';
 import { hasNip07 } from '../helpers/nip07';
+import { parsePrivateKey, restoreSession } from '../helpers/session';
 import { safeStorageGet, safeStorageSet, safeStorageRemove } from '../helpers/storage';
 import { RootContext } from './root';
 
 const cacheKey = 'disgusUser';
+
+// Session fields win, so a profile can never replace the pubkey or signer
+const addProfile = (pubkey, relays, setUser) => {
+    getPubkey(pubkey, relays).then((profile) => {
+        setUser((current) => current?.pubkey === pubkey ? { ...profile, ...current } : current);
+    });
+};
 
 export const UserContext = React.createContext();
 
@@ -66,13 +73,11 @@ export const UserProvider = ({ children }) => {
 
         const cachedUser = safeStorageGet(cacheKey);
         if (!user && cachedUser) {
-            try {
-                const localUser = JSON.parse(cachedUser);
+            const localUser = restoreSession(cachedUser, getStoredPasskeyPubkey());
+            if (localUser) {
                 setUser(localUser);
-                if (localUser?.pubkey) {
-                    getPubkey(localUser.pubkey, config.relays).then((_user) => setUser({ ...localUser, ..._user }));
-                }
-            } catch {
+                addProfile(localUser.pubkey, config.relays, setUser);
+            } else {
                 safeStorageRemove(cacheKey);
             }
         }
@@ -89,27 +94,32 @@ export function useUser() {
     const { user, setUser, passkeyAvailable, setPasskeyAvailable, extensionAvailable } = useContext(UserContext);
 
     const finishSignIn = (_user) => {
-        safeStorageSet(cacheKey, JSON.stringify({ pubkey: _user.pubkey }));
-        getPubkey(_user.pubkey, relays).then((profile) => {
-            const merged = { ..._user, ...profile, pubkey: _user.pubkey };
-            safeStorageSet(cacheKey, JSON.stringify(merged));
-            setUser(merged);
-        });
+        setUser(_user);
+        addProfile(_user.pubkey, relays, setUser);
+    };
+
+    // Keys behind a signer stay in memory only
+    const signInWithSecretKey = (secretKey, extra) => {
+        const pubkey = getPublicKey(secretKey);
+        safeStorageRemove(cacheKey);
+        finishSignIn({ pubkey, signer: buildPasskeySignerShim(secretKey), ...extra });
     };
 
     const signInExtension = () => {
         if (user || !hasNip07()) return;
-        window.nostr.getPublicKey().then((pubkey) => finishSignIn({ pubkey }));
+        window.nostr.getPublicKey().then((pubkey) => {
+            safeStorageSet(cacheKey, JSON.stringify({ pubkey }));
+            finishSignIn({ pubkey });
+        });
     };
 
     const signInWithKey = () => {
         if (user) return;
-        const privateKey = prompt('Enter your private key (hex):', '');
-        if (!privateKey) return;
-        const pubkey = getPublicKey(hexToBytes(privateKey));
-        if (pubkey) {
-            finishSignIn({ pubkey, privateKey });
-        } else {
+        const input = prompt('Enter your private key (nsec or hex). It is kept only until you leave this page:', '');
+        if (!input) return;
+        try {
+            signInWithSecretKey(parsePrivateKey(input));
+        } catch {
             alert('Incorrect key.');
         }
     };
@@ -125,13 +135,7 @@ export function useUser() {
                 result = await registerPasskeyIdentity();
             }
 
-            const signer = buildPasskeySignerShim(result.secretKey);
-            const _user = { pubkey: result.pubkey, signer };
-            safeStorageSet(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
-
-            getPubkey(result.pubkey, relays).then((profile) => {
-                setUser({ ..._user, ...profile });
-            });
+            signInWithSecretKey(result.secretKey, { passkey: true });
         } catch (err) {
             console.log('Passkey error:', err);
         }
@@ -145,21 +149,15 @@ export function useUser() {
 
         try {
             const result = await importPasskeyIdentityFromNsec(nsec);
-            const signer = buildPasskeySignerShim(result.secretKey);
-            const _user = { pubkey: result.pubkey, signer };
-            safeStorageSet(cacheKey, JSON.stringify({ pubkey: result.pubkey }));
-
-            getPubkey(result.pubkey, relays).then((profile) => {
-                setPasskeyAvailable(true);
-                setUser({ ..._user, ...profile });
-            });
+            setPasskeyAvailable(true);
+            signInWithSecretKey(result.secretKey, { passkey: true });
         } catch (err) {
             alert('Failed to import passkey: ' + err.message);
         }
     };
 
     const exportPasskeyNsec = async () => {
-        if (!user?.signer) return;
+        if (!user?.passkey) return;
 
         try {
             const nsec = await exportPasskeyIdentityAsNsec();
