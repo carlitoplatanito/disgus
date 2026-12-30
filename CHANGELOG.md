@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.5...disgus-v0.2.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* stop saving pasted keys and verify NIP-05 ([#149](https://github.com/carlitoplatanito/disgus/issues/149)) ([40c632b](https://github.com/carlitoplatanito/disgus/commit/40c632b81af6adb0cdb8245af2e1fc3804c7b572))
+
 ## [0.2.5](https://github.com/carlitoplatanito/disgus/compare/disgus-v0.2.4...disgus-v0.2.5) (2026-12-29)
 
 
