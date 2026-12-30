@@ -14,6 +14,8 @@ export const RootProvider = ({ config, children }) => {
                 getComments(config, _event).then((_comments) => {
                     setComments(_comments);
                 });
+            } else {
+                setComments([]);
             }
         });
     }, []);

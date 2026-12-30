@@ -55,6 +55,7 @@ export default defineConfig({
       apply: 'build',
       closeBundle() {
         copyFileSync('./dist/disgus.js', './wp-disgus/assets/disgus.js');
+        copyFileSync('./dist/disgus.js', './docs/disgus.js');
       }
     }
   ]

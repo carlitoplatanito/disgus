@@ -7,7 +7,7 @@
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Carlito Platanito
- * Author URI:        https://carlitoplatanito.com
+ * Author URI:        https://github.com/carlitoplatanito
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       disgus
@@ -56,7 +56,7 @@ function disgus_get_settings() {
 		get_option( 'disgus_settings', array() ),
 		array(
 			'pubkey'           => '',
-			'relays'           => "wss://brb.io\nwss://relay.damus.io",
+			'relays'           => "wss://relay.damus.io\nwss://nos.lol\nwss://relay.primal.net\nwss://nostr.mom",
 			'event_id'         => '',
 			'disable_guest'    => 0,
 			'replace_comments' => 1,

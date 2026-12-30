@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Disgus — Theme & Encapsulation Demos</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #1f2937;
+        --muted: #4b5563;
+        --surface: #f8fafc;
+        --border: #e5e7eb;
+        --link: #1d4ed8;
+        color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1117;
+          --fg: #e6edf3;
+          --muted: #9ca3af;
+          --surface: #161922;
+          --border: #262b36;
+          --link: #7dd3fc;
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(#ffffff, #0f1117);
+          --fg: light-dark(#1f2937, #e6edf3);
+          --muted: light-dark(#4b5563, #9ca3af);
+          --surface: light-dark(#f8fafc, #161922);
+          --border: light-dark(#e5e7eb, #262b36);
+          --link: light-dark(#1d4ed8, #7dd3fc);
+        }
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+
+      a {
+        color: var(--link);
+      }
+
+      .lead {
+        color: var(--muted);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin: 1.75rem 0 2.5rem;
+      }
+
+      .card {
+        display: block;
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .card:hover {
+        border-color: var(--link);
+      }
+
+      .card h2 {
+        margin: 0 0 0.4rem;
+        font-size: 1.2rem;
+        color: var(--link);
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 2rem;
+        font-size: 0.925rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🤮 Disgus Theme Demos</h1>
+      <p class="lead">
+        Disgus encapsulates its Tailwind styles inside Shadow DOM so it never modifies host page
+        typography or lists, while automatically inheriting <code>font-family</code>, text
+        <code>color</code>, and light/dark theme polarity.
+      </p>
+
+      <div class="cards">
+        <a class="card" href="./light.html">
+          <h2>Light Editorial Demo →</h2>
+          <p>
+            Georgia serif layout with numbered lists, headings, blockquotes, and a
+            BeautifulHugo-style <code>data-theme="dark"</code> header toggle.
+          </p>
+        </a>
+        <a class="card" href="./dark.html">
+          <h2>Dark Developer Blog Demo →</h2>
+          <p>
+            Dark theme with system sans-serif typography, light-mode toggle, and interactive
+            <code>--disgus-*</code> CSS custom property overrides.
+          </p>
+        </a>
+      </div>
+
+      <h2 id="css-vars">CSS Custom Properties</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>Default</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--disgus-font-family</code></td><td><code>inherit</code></td><td>Widget font family</td></tr>
+          <tr><td><code>--disgus-text</code></td><td><code>inherit</code></td><td>Primary text color</td></tr>
+          <tr><td><code>--disgus-bg</code></td><td><code>transparent</code></td><td>Host container background</td></tr>
+          <tr><td><code>--disgus-text-muted</code></td><td>72% opacity of <code>currentColor</code></td><td>Timestamps, placeholders, empty states</td></tr>
+          <tr><td><code>--disgus-link</code></td><td><code>inherit</code></td><td>Author and event links</td></tr>
+          <tr><td><code>--disgus-surface</code></td><td>4% tint of <code>currentColor</code></td><td>Comment form background</td></tr>
+          <tr><td><code>--disgus-surface-secondary</code></td><td>8% tint of <code>currentColor</code></td><td>Form toolbar &amp; fallback avatar surface</td></tr>
+          <tr><td><code>--disgus-hover-bg</code></td><td>10% tint of <code>currentColor</code></td><td>Hover background for triggers &amp; menu items</td></tr>
+          <tr><td><code>--disgus-border</code></td><td>24% tint of <code>currentColor</code></td><td>Dividers, borders, avatar rings</td></tr>
+          <tr><td><code>--disgus-border-strong</code></td><td>50% tint of <code>currentColor</code></td><td>Focused form border</td></tr>
+          <tr><td><code>--disgus-focus-ring</code></td><td><code>currentColor</code></td><td>Keyboard focus outline color</td></tr>
+          <tr><td><code>--disgus-radius</code></td><td><code>0.375rem</code></td><td>Border radius for forms, buttons, and menus</td></tr>
+          <tr><td><code>--disgus-accent</code></td><td>Detected host foreground</td><td>Default primary action accent</td></tr>
+          <tr><td><code>--disgus-accent-text</code></td><td>Auto-contrasted</td><td>Text color over <code>--disgus-accent</code></td></tr>
+          <tr><td><code>--disgus-button-bg</code></td><td><code>var(--disgus-accent)</code></td><td>Primary button background override</td></tr>
+          <tr><td><code>--disgus-button-text</code></td><td><code>var(--disgus-accent-text)</code></td><td>Primary button text override</td></tr>
+          <tr><td><code>--disgus-menu-bg</code></td><td>Opaque host background surface</td><td>Dropdown menu surface</td></tr>
+          <tr><td><code>--disgus-verified</code></td><td><code>#7c3aed</code> / <code>#c084fc</code></td><td>Verified NIP-05 badge color</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="parts">Shadow Parts</h2>
+      <p>
+        Use <code>disgus-comments::part(&lt;name&gt;)</code> for targeted styling of
+        <code>container</code>, <code>header</code>, <code>menu</code>, <code>form</code>,
+        <code>textarea</code>, <code>toolbar</code>, <code>button</code>,
+        <code>comments</code>, <code>empty</code>, and <code>comment</code>.
+      </p>
+    </main>
+  </body>
+</html>

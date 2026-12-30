@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SimplePool } from 'nostr-tools';
+import { getPubkey } from '../src/helpers/nostr.js';
 
 // Mock localStorage for testing caching behavior
 class LocalStorageMock {
@@ -55,4 +57,21 @@ test('Comments cache key c:eventId does not collide with single event key e:even
   const retrievedComments = JSON.parse(localStorage.getItem(`c:${eventId}`));
   assert.equal(retrievedComments.comments.length, 1);
   assert.equal(retrievedComments.comments[0].id, '2222');
+});
+
+test('getPubkey keeps the requested pubkey when a relay profile contains its own', async (t) => {
+  localStorage.clear();
+  t.mock.method(SimplePool.prototype, 'subscribe', (relays, filter, { onevent }) => {
+    onevent({ content: '{"name":"Ann","pubkey":5}', created_at: 100 });
+  });
+
+  const user = await getPubkey('pk', []);
+  assert.deepEqual(user, { name: 'Ann', pubkey: 'pk', created_at: 100 });
+  assert.equal(JSON.parse(localStorage.getItem('p:pk')).pubkey, 'pk');
+});
+
+test('getPubkey repairs a cached profile that has the wrong pubkey', async () => {
+  localStorage.clear();
+  localStorage.setItem('p:pk', '{"name":"Ann","pubkey":5,"created_at":100}');
+  assert.equal((await getPubkey('pk', [])).pubkey, 'pk');
 });

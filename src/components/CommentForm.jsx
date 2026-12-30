@@ -1,5 +1,7 @@
 import { useState, useRef } from 'react';
+import { neventEncode } from 'nostr-tools/nip19';
 import { postComment } from '../helpers/nostr';
+import { nostrUri } from '../helpers/utils';
 import { EllipsisHorizontalCircleIcon, PencilSquareIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import { useUser } from '../context/user';
 import { useRoot } from '../context/root';
@@ -40,7 +42,7 @@ export default function CommentForm() {
 
     return (
         <>
-        <form className="shadow relative appearance-none bg-white rounded" aria-disabled={!user} 
+        <form part="form" className="disgus-form relative appearance-none" aria-disabled={!user} 
         onSubmit={async (e) => {
                 e.preventDefault();
                 if (submitting || comment.trim().length === 0) return;
@@ -65,7 +67,8 @@ export default function CommentForm() {
         }}
         >
             <textarea
-                className="w-full p-2 m-0 bg-white text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset rounded"
+                part="textarea"
+                className="disgus-textarea w-full p-2 m-0"
                 id="comment"
                 aria-label="Add a comment"
                 placeholder="Join the discussion..."
@@ -76,15 +79,16 @@ export default function CommentForm() {
                 }}
             />
             {(focused || comment.length > 0) && 
-            <div className="bg-gray-100 text-black m-0 px-2 py-1 flex items-center justify-between">
+            <div part="toolbar" className="disgus-toolbar m-0 px-2 py-1.5 flex flex-wrap items-center justify-between gap-2">
                 {rootEvent
-                    ? <a className="block whitespace-nowrap truncate rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={`nostr:e:${rootEvent.id}`} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
+                    ? <a className="block min-w-0 flex-1 whitespace-nowrap truncate rounded disgus-focusable text-[0.875em] disgus-muted" aria-label={`In reply to Nostr event ${rootEvent.id}`} rel="nostr:event" href={nostrUri(neventEncode, { id: rootEvent.id })} title={`re: ${rootEvent.id}`}><PencilSquareIcon  className="inline-block" width={18} /> {rootEvent.id}</a>
                     : <EllipsisHorizontalCircleIcon width={18} />
                 }
                 {user ? (
                 <Button
                     type="submit"
                     variant="primary"
+                    className="ml-auto shrink-0"
                     disabled={submitting || comment.trim().length === 0}
                     aria-busy={submitting}
                 >
@@ -98,7 +102,7 @@ export default function CommentForm() {
                     )}
                 </Button>
                 ) : (
-                <div className="whitespace-nowrap">
+                <div className="whitespace-nowrap shrink-0 ml-auto">
                     <Button type="button" variant="primary" className={config?.disable_guest ? "" : "mr-2"} key="plugin" onClick={(e) => { e.preventDefault(); signInExtension(); }}>
                         Sign In
                     </Button>

@@ -1,6 +1,6 @@
 {
   "name": "disgus",
-  "version": "0.1.6",
+  "version": "0.2.6",
   "license": "GPL-2.0-or-later",
   "author": "Carlito Platanito <carlito@cloutops.com>",
   "contributors": [
@@ -16,11 +16,17 @@
     "url": "git+https://github.com/carlitoplatanito/disgus.git"
   },
   "homepage": "https://github.com/carlitoplatanito/disgus",
-  "main": "dist/index.js",
+  "main": "dist/disgus.js",
+  "module": "dist/cdn/disgus.esm.js",
+  "unpkg": "dist/disgus.js",
+  "jsdelivr": "dist/disgus.js",
   "scripts": {
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test",
+    "test:relays": "NOSTR_LIVE=1 UPDATE_RELAYS=1 node --test tests/relays.live.test.js",
+    "check:relays": "node scripts/relay-health.mjs",
     "prepare": "npm run build"
   },
   "files": [
@@ -41,7 +47,7 @@
     "autoprefixer": "^10.4.13",
     "postcss": "^8.4.31",
     "tailwindcss": "^3.2.4",
-    "vite": "^8.2.2"
+    "vite": "^8.3.4"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,
