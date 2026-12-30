@@ -81,6 +81,25 @@ verified temp guest account).
 > will be able to see replies, etc. The 'author' user will get alerts as they
 > are tagged in the root post as well.
 
+### Sign-in and key storage
+
+| Method | What is saved in the browser |
+| --- | --- |
+| Extension (NIP-07) | Public key only |
+| Passkey | Private key, encrypted by the passkey; unlock it again after a reload |
+| Private Key | Nothing; the key is forgotten when the page reloads |
+| Random Guest | The guest's throwaway private key, unencrypted, so the guest keeps their identity |
+
+Any script on the host page could read a key while it is being typed, so prefer
+an extension or passkey.
+
+### Verified badge
+
+The badge appears only when the domain in a commenter's NIP-05 name confirms
+their public key. Each reader's browser contacts that domain directly, so the
+domain sees the reader's IP address and must send
+`Access-Control-Allow-Origin: *` for the check to succeed.
+
 ## Configuration
 
 | Option             | Web Component attr                             | data-* attr     | Meta tag                 |
